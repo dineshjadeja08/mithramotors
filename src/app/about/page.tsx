@@ -227,7 +227,7 @@ export default function AboutPage() {
               Recent Customer Deliveries
             </h3>
             <p className="mt-2 text-sm text-gray-600">
-              Trusted by families across Karapattu, Uthangarai, Kunnathur, and Krishnagiri.
+              Trusted by 100+ families across Karapattu and Thoranampathy.
             </p>
           </div>
 
@@ -282,7 +282,7 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="flex items-center justify-center gap-2 text-xs sm:text-sm font-bold text-[#082D59]">
             <MapPin className="w-4 h-4 text-[#E5242A]" />
-            <span>Our Service Areas: Karapattu | Uthangarai | Kunnathur | Krishnagiri</span>
+            <span>Showroom Locations &amp; Service Areas: Karapattu | Thoranampathy</span>
           </div>
         </div>
       </section>

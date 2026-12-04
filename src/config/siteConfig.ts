@@ -97,8 +97,9 @@ export interface SiteConfig {
     fullFormatted: string;
   };
 
-  // Google Maps
+  // Google Maps & Social
   googleMapsUrl: string;
+  instagramUrl: string;
 
   // Opening Hours
   openingHoursText: string;
@@ -168,13 +169,14 @@ const siteConfig: SiteConfig = {
       'Uthangarai to Tirupattur Main Road, Karapattu, Near Barath Pump, Tamil Nadu – 635207.',
   },
 
-  // ── Official Google Maps URL ──────────────────────────────
+  // ── Official Google Maps & Social URLs ───────────────────
   googleMapsUrl: 'https://maps.app.goo.gl/u3yxpXVWgFePQFFb7',
+  instagramUrl: 'https://www.instagram.com/mithra_motors/',
 
   // ── Official Opening Hours ────────────────────────────────
   openingHoursText: 'Mon–Sat: 9:00 AM – 7:00 PM | Sun: 9:30 AM – 1:30 PM',
 
-  // ── Reusable Branch Components (3 branches; only Karapattu published) ─
+  // ── Confirmed Showroom Locations (Karapattu & Thoranampathy only) ─
   branches: [
     {
       id: 'karapattu',
@@ -189,24 +191,15 @@ const siteConfig: SiteConfig = {
       isPublished: true,
     },
     {
-      id: 'branch-2',
-      name: 'Branch 2 (Upcoming)',
-      address: 'Location details to be announced upon confirmation',
-      city: 'Tamil Nadu',
+      id: 'thoranampathy',
+      name: 'Thoranampathy Showroom',
+      address: 'Thoranampathy',
+      city: 'Thoranampathy',
       state: 'Tamil Nadu',
       pincode: '635207',
-      phone: [],
-      isPublished: false,
-    },
-    {
-      id: 'branch-3',
-      name: 'Branch 3 (Upcoming)',
-      address: 'Location details to be announced upon confirmation',
-      city: 'Tamil Nadu',
-      state: 'Tamil Nadu',
-      pincode: '635207',
-      phone: [],
-      isPublished: false,
+      phone: ['96265 59167', '94897 46955'],
+      mapsUrl: 'https://maps.app.goo.gl/u3yxpXVWgFePQFFb7',
+      isPublished: true,
     },
   ],
 

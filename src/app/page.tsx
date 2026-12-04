@@ -53,9 +53,9 @@ export default function HomePage() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-28">
           <div className="max-w-2xl text-left">
             {/* Showroom Facade Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-semibold tracking-wide mb-6">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-semibold tracking-wide mb-4">
               <span className="w-2 h-2 rounded-full bg-[#E5242A] animate-pulse" />
-              <span>HERO • TVS • KOMAKI • BGAUSS • KARAPATTU</span>
+              <span>HERO • TVS • KOMAKI • BGAUSS • KARAPATTU &amp; THORANAMPATHY</span>
             </div>
 
             {/* Headline matching user prompt */}
@@ -76,11 +76,21 @@ export default function HomePage() {
             </h1>
 
             {/* Subtitle matching mockup */}
-            <p className="mt-5 text-base sm:text-lg text-gray-200 leading-relaxed font-normal">
+            <p className="mt-4 text-base sm:text-lg text-gray-200 leading-relaxed font-normal">
               {lang === 'ta'
                 ? 'புதிய பைக்குகள், எலக்ட்ரிக் ஸ்கூட்டர்கள், ஒரிஜினல் உதிரி பாகங்கள், எக்ஸ்சேஞ்ச் & சிறந்த சர்வீஸ்.'
                 : 'New Bikes, Electric Scooters, Genuine Spare Parts, Exchange & Expert Service.'}
             </p>
+
+            {/* 100+ Happy Customers Trust Pill */}
+            <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FFD42A]/15 border border-[#FFD42A]/50 text-[#FFD42A] text-xs sm:text-sm font-extrabold">
+              <Star className="w-4 h-4 fill-[#FFD42A] text-[#FFD42A] shrink-0" />
+              <span>
+                {lang === 'ta'
+                  ? 'இதுவரை 100+ மகிழ்ச்சியான வாடிக்கையாளர்கள் & தொடர்ந்து வளர்கிறது!'
+                  : '100+ Happy Customers Till Now & Counting'}
+              </span>
+            </div>
 
             {/* Three Action Buttons matching mockup */}
             <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-3.5">
@@ -124,7 +134,11 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center gap-2 text-xs sm:text-sm font-bold tracking-wide">
             <MapPin className="w-4 h-4 text-white shrink-0" />
-            <span>Serving: Karapattu | Uthangarai | Kunnathur | Krishnagiri</span>
+            <span>
+              {lang === 'ta'
+                ? 'ஷோரூம் & சேவை பகுதிகள்: காரப்பட்டு | தோரணம்பட்டி'
+                : 'Showroom & Service Areas: Karapattu | Thoranampathy'}
+            </span>
           </div>
         </div>
       </section>

@@ -145,15 +145,31 @@ export default function Footer() {
                 </div>
                 <span>Google Maps Showroom Location</span>
               </a>
+
+              <a
+                href={siteConfig.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 text-pink-300 hover:text-pink-200 transition-colors"
+              >
+                <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-amber-500 to-fuchsia-600 flex items-center justify-center">
+                  <svg className="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                </div>
+                <span>Instagram: @mithra_motors</span>
+              </a>
             </div>
 
             {/* Service Areas tag */}
             <div className="pt-2">
               <div className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
-                Service Areas:
+                Showroom &amp; Service Areas:
               </div>
               <div className="text-xs text-white/90 font-medium mt-0.5">
-                Karapattu • Uthangarai • Kunnathur • Krishnagiri
+                Karapattu • Thoranampathy
               </div>
             </div>
           </div>
@@ -162,7 +178,7 @@ export default function Footer() {
         {/* Bottom Bar: Copyright & Back to Top */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
           <div>
-            &copy; {currentYear} <strong className="text-white">MITHRA MOTORS</strong> | Karapattu, Krishnagiri. All rights reserved.
+            &copy; {currentYear} <strong className="text-white">MITHRA MOTORS</strong> | Karapattu &amp; Thoranampathy. All rights reserved.
           </div>
 
           <div className="flex items-center gap-4">

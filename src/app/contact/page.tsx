@@ -188,35 +188,17 @@ export default function ContactPage() {
                 {/* Social media links matching mockup */}
                 <div className="pt-3 border-t border-gray-100 flex items-center justify-between">
                   <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">
-                    Get in Touch:
+                    Follow Us:
                   </span>
                   <div className="flex items-center gap-2">
                     <a
-                      href="https://facebook.com"
+                      href={siteConfig.instagramUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-8 h-8 rounded-full bg-[#EBF3FC] text-[#0754A6] flex items-center justify-center text-xs font-bold hover:bg-[#0754A6] hover:text-white transition-colors"
-                      aria-label="Facebook"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-tr from-amber-500 to-fuchsia-600 text-white text-xs font-bold shadow-xs hover:opacity-90 transition-opacity"
+                      aria-label="Follow Mithra Motors on Instagram"
                     >
-                      f
-                    </a>
-                    <a
-                      href="https://youtube.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-8 h-8 rounded-full bg-[#FDE8E9] text-[#E5242A] flex items-center justify-center text-xs font-bold hover:bg-[#E5242A] hover:text-white transition-colors"
-                      aria-label="YouTube"
-                    >
-                      ▶
-                    </a>
-                    <a
-                      href="https://instagram.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-8 h-8 rounded-full bg-[#FDE8E9] text-[#E5242A] flex items-center justify-center text-xs font-bold hover:bg-gradient-to-tr hover:from-amber-500 hover:to-fuchsia-600 hover:text-white transition-colors"
-                      aria-label="Instagram"
-                    >
-                      📸
+                      <span>Instagram: @mithra_motors</span>
                     </a>
                   </div>
                 </div>

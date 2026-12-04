@@ -104,6 +104,7 @@ export default function RootLayout({
               url: siteConfig.url,
               sameAs: [
                 siteConfig.googleMapsUrl,
+                siteConfig.instagramUrl,
                 'https://www.justdial.com/Krishnagiri/Mithra-Motors-Multi-Brand-Two-Wheeler-Showroom-Near-Bharat-Prtrol-Pump-Kunnathur/9999P4343-4343-251108102753-K1T1_BZDET',
               ],
             }),

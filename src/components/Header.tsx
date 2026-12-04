@@ -49,12 +49,14 @@ export default function Header() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           {/* Logo on Left */}
-          <Logo />
+          <div className="shrink-0">
+            <Logo size="sm" />
+          </div>
 
-          {/* Center Navigation Links (Desktop) */}
-          <nav className="hidden xl:flex items-center gap-0.5" aria-label="Main Navigation">
+          {/* Center Navigation Links (Desktop - Single Line, No Wrap) */}
+          <nav className="hidden xl:flex items-center gap-0.5 shrink-0" aria-label="Main Navigation">
             {NAV_LINKS.map((link) => {
               const isActive =
                 link.href === '/'
@@ -65,7 +67,7 @@ export default function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors duration-150 relative ${
+                  className={`px-2 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors duration-150 relative ${
                     isActive
                       ? 'text-[#0754A6] font-extrabold'
                       : 'text-[#172033] hover:text-[#E5242A]'
@@ -81,32 +83,32 @@ export default function Header() {
           </nav>
 
           {/* Right Action Buttons: Language Toggle, Phones & WhatsApp Button */}
-          <div className="hidden sm:flex items-center gap-2">
+          <div className="hidden sm:flex items-center gap-1.5 shrink-0">
             {/* Tamil / English Toggle */}
             <button
               type="button"
               onClick={toggleLang}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-bold text-[#082D59] bg-[#EBF3FC] hover:bg-[#DCE9FA] border border-[#0754A6]/25 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap text-[#082D59] bg-[#EBF3FC] hover:bg-[#DCE9FA] border border-[#0754A6]/25 transition-colors cursor-pointer"
               aria-label="Switch Language between English and Tamil"
             >
-              <Languages className="w-3.5 h-3.5 text-[#0754A6]" />
+              <Languages className="w-3.5 h-3.5 text-[#0754A6] shrink-0" />
               <span>{lang === 'ta' ? 'EN' : 'தமிழ்'}</span>
             </button>
 
             {/* Primary Phone */}
             <a
               href={telUrl(siteConfig.primaryPhone)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-[#082D59] hover:text-[#0754A6] bg-[#F4F7FC] hover:bg-[#EBF3FC] transition-colors border border-gray-200"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap text-[#082D59] hover:text-[#0754A6] bg-[#F4F7FC] hover:bg-[#EBF3FC] transition-colors border border-gray-200"
               aria-label="Call primary number"
             >
               <Image src="/images/call-icon.png" alt="Call" width={16} height={16} className="w-4 h-4 rounded-full object-contain shrink-0" />
               <span>{formatPhone(siteConfig.primaryPhone)}</span>
             </a>
 
-            {/* Secondary Phone (Desktop only) */}
+            {/* Secondary Phone (2XL screens only so navbar never wraps) */}
             <a
               href={telUrl(siteConfig.secondaryPhone)}
-              className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-[#082D59] hover:text-[#0754A6] bg-[#F4F7FC] hover:bg-[#EBF3FC] transition-colors border border-gray-200"
+              className="hidden 2xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap text-[#082D59] hover:text-[#0754A6] bg-[#F4F7FC] hover:bg-[#EBF3FC] transition-colors border border-gray-200"
               aria-label="Call secondary number"
             >
               <Image src="/images/call-icon.png" alt="Call" width={16} height={16} className="w-4 h-4 rounded-full object-contain shrink-0" />
@@ -118,7 +120,7 @@ export default function Header() {
               href={whatsappUrl("Hello Mithra Motors, I'd like to enquire about vehicles and service.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-[#16A34A] hover:bg-[#15803D] active:scale-95 shadow-xs shadow-green-600/30 transition-all duration-150"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap text-white bg-[#16A34A] hover:bg-[#15803D] active:scale-95 shadow-xs shadow-green-600/30 transition-all duration-150"
               aria-label="Chat on WhatsApp"
             >
               <Image src="/images/whatsapp-icon.png" alt="WhatsApp" width={16} height={16} className="w-4 h-4 rounded-full object-contain shrink-0" />
