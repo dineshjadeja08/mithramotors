@@ -467,31 +467,45 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
-          {[
-            { src: '/images/deliveries/delivery-1.webp', label: 'TVS Jupiter Delivery' },
-            { src: '/images/deliveries/delivery-3.webp', label: 'Hero Splendor+ Delivery' },
-            { src: '/images/deliveries/delivery-4.webp', label: 'BGauss EV Delivery' },
-            { src: '/images/deliveries/delivery-8.webp', label: 'Showroom Customer Handover' },
-          ].map((item, idx) => (
-            <div
-              key={idx}
-              className="bg-white rounded-2xl overflow-hidden card-shadow border border-gray-100 flex flex-col"
-            >
-              <div className="relative aspect-[4/3] w-full bg-gray-100">
-                <Image
-                  src={item.src}
-                  alt={item.label}
-                  fill
-                  className="object-cover object-top hover:scale-105 transition-transform duration-300"
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                />
+        <div className="relative overflow-hidden py-2">
+          <div className="animate-marquee-rtl gap-4 sm:gap-6">
+            {[
+              { src: '/images/deliveries/delivery-1.webp', label: 'Happy Customer Delivery' },
+              { src: '/images/deliveries/delivery-2.webp', label: 'Showroom Handover' },
+              { src: '/images/deliveries/delivery-3.webp', label: 'Hero Splendor+ Delivery' },
+              { src: '/images/deliveries/delivery-4.webp', label: 'BGauss EV Delivery' },
+              { src: '/images/deliveries/delivery-5.webp', label: 'BGauss EV Handover' },
+              { src: '/images/deliveries/delivery-6.webp', label: 'BGauss Scooter Delivery' },
+              { src: '/images/deliveries/delivery-7.webp', label: 'Showroom Customer Delivery' },
+              { src: '/images/deliveries/delivery-8.webp', label: 'Happy Family Delivery' },
+              { src: '/images/deliveries/delivery-1.webp', label: 'Happy Customer Delivery' },
+              { src: '/images/deliveries/delivery-2.webp', label: 'Showroom Handover' },
+              { src: '/images/deliveries/delivery-3.webp', label: 'Hero Splendor+ Delivery' },
+              { src: '/images/deliveries/delivery-4.webp', label: 'BGauss EV Delivery' },
+              { src: '/images/deliveries/delivery-5.webp', label: 'BGauss EV Handover' },
+              { src: '/images/deliveries/delivery-6.webp', label: 'BGauss Scooter Delivery' },
+              { src: '/images/deliveries/delivery-7.webp', label: 'Showroom Customer Delivery' },
+              { src: '/images/deliveries/delivery-8.webp', label: 'Happy Family Delivery' },
+            ].map((item, idx) => (
+              <div
+                key={idx}
+                className="w-56 sm:w-64 md:w-72 shrink-0 bg-white rounded-2xl overflow-hidden card-shadow border border-gray-100 flex flex-col"
+              >
+                <div className="relative aspect-[4/3] w-full bg-gray-100">
+                  <Image
+                    src={item.src}
+                    alt={item.label}
+                    fill
+                    className="object-cover object-top hover:scale-105 transition-transform duration-300"
+                    sizes="288px"
+                  />
+                </div>
+                <div className="p-2.5 sm:p-3 text-center">
+                  <span className="text-[11px] sm:text-xs font-bold text-[#082D59]">{item.label}</span>
+                </div>
               </div>
-              <div className="p-2.5 sm:p-3 text-center">
-                <span className="text-[11px] sm:text-xs font-bold text-[#082D59]">{item.label}</span>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
