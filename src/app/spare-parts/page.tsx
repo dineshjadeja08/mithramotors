@@ -15,8 +15,10 @@ import {
 } from 'lucide-react';
 import siteConfig from '@/config/siteConfig';
 import { whatsappUrl, buildEnquiryWhatsApp } from '@/lib/utils';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function SparePartsPage() {
+  const { lang } = useLanguage();
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -87,13 +89,15 @@ export default function SparePartsPage() {
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-xs font-semibold uppercase tracking-wider text-white mb-3">
-            <span>100% Authentic OEM &amp; Genuine</span>
+            <span>{lang === 'ta' ? '100% ஒரிஜினல் OEM & ஜெனியூன்' : '100% Authentic OEM & Genuine'}</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading tracking-tight">
-            Genuine Spare Parts
+            {lang === 'ta' ? 'ஒரிஜினல் உதிரி பாகங்கள்' : 'Genuine Spare Parts'}
           </h1>
           <p className="mt-2 text-base sm:text-lg text-gray-200">
-            Tyre, Battery, Oils — Hero &amp; TVS All Models Spares Available
+            {lang === 'ta'
+              ? 'டயர், பேட்டரி, ஆயில் — அனைத்து ஹீரோ & டிவிஎஸ் மாடல்களுக்கான உதிரி பாகங்கள்'
+              : 'Tyre, Battery, Oils — Hero & TVS All Models Spares Available'}
           </p>
         </div>
       </section>
@@ -104,10 +108,12 @@ export default function SparePartsPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#082D59] font-heading">
-            Browse Spare Parts Categories
+            {lang === 'ta' ? 'உதிரி பாகங்கள் வகைகள்' : 'Browse Spare Parts Categories'}
           </h2>
           <p className="mt-2 text-sm text-gray-600">
-            Tyre, Battery, Oils &amp; genuine spares for <strong>all Hero &amp; TVS models</strong> available in stock.
+            {lang === 'ta'
+              ? 'MRF & CEAT டயர்கள், பேட்டரிகள், ஆயில்கள் (Motul, TVS, Hero, Castrol, Servo) மற்றும் அனைத்து ஹீரோ & டிவிஎஸ் பாகங்களும் கிடைக்கும்.'
+              : <>Tyre, Battery, Oils &amp; genuine spares for <strong>all Hero &amp; TVS models</strong> available in stock.</>}
           </p>
         </div>
 
@@ -144,7 +150,7 @@ export default function SparePartsPage() {
                   className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#0754A6] hover:bg-[#053F7D] text-white text-xs font-bold transition-colors cursor-pointer"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
-                  <span>Ask for Price</span>
+                  <span>{lang === 'ta' ? 'விலை கேட்க' : 'Ask for Price'}</span>
                 </button>
               </div>
             </div>
@@ -159,14 +165,15 @@ export default function SparePartsPage() {
         <div className="bg-[#082D59] text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-[#0D3B73]">
           <div className="text-center max-w-xl mx-auto mb-8">
             <span className="text-xs font-bold text-[#E5242A] uppercase tracking-wider">
-              Quick Sourcing
+              {lang === 'ta' ? 'விரைவான விசாரணை' : 'Quick Sourcing'}
             </span>
             <h2 className="text-2xl sm:text-3xl font-black font-heading mt-1">
-              Spare Parts Enquiry
+              {lang === 'ta' ? 'உதிரி பாகங்கள் விசாரணை' : 'Spare Parts Enquiry'}
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-gray-300">
-              Need a specific part or component? Submit your bike details below and our spare parts
-              counter will confirm availability and price on WhatsApp.
+              {lang === 'ta'
+                ? 'உங்கள் பைக் மாடல் மற்றும் தேவையான பாகத்தை கீழே உள்ளிடவும். வாட்ஸ்அப்பில் விலை & இருப்பு தெரிவிக்கப்படும்.'
+                : 'Need a specific part or component? Submit your bike details below and our spare parts counter will confirm availability and price on WhatsApp.'}
             </p>
           </div>
 
@@ -174,7 +181,7 @@ export default function SparePartsPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="name" className="block text-xs font-semibold uppercase tracking-wider text-gray-200 mb-1">
-                  Name *
+                  {lang === 'ta' ? 'பெயர் *' : 'Name *'}
                 </label>
                 <input
                   type="text"
@@ -184,7 +191,7 @@ export default function SparePartsPage() {
                     setFormData({ ...formData, name: e.target.value });
                     if (errors.name) setErrors({ ...errors, name: '' });
                   }}
-                  placeholder="Your Full Name"
+                  placeholder={lang === 'ta' ? 'உங்கள் முழு பெயர்' : 'Your Full Name'}
                   className={`w-full px-4 py-2.5 rounded-xl bg-white text-[#172033] text-sm focus:outline-none focus:ring-2 focus:ring-[#0754A6] ${
                     errors.name ? 'border-2 border-red-400' : ''
                   }`}
@@ -194,7 +201,7 @@ export default function SparePartsPage() {
 
               <div>
                 <label htmlFor="phone" className="block text-xs font-semibold uppercase tracking-wider text-gray-200 mb-1">
-                  Phone Number *
+                  {lang === 'ta' ? 'தொலைபேசி எண் *' : 'Phone Number *'}
                 </label>
                 <input
                   type="tel"
@@ -204,7 +211,7 @@ export default function SparePartsPage() {
                     setFormData({ ...formData, phone: e.target.value });
                     if (errors.phone) setErrors({ ...errors, phone: '' });
                   }}
-                  placeholder="10-digit Mobile Number"
+                  placeholder={lang === 'ta' ? '10 இலக்க மொபைல் எண்' : '10-digit Mobile Number'}
                   maxLength={10}
                   className={`w-full px-4 py-2.5 rounded-xl bg-white text-[#172033] text-sm focus:outline-none focus:ring-2 focus:ring-[#0754A6] ${
                     errors.phone ? 'border-2 border-red-400' : ''
@@ -217,21 +224,21 @@ export default function SparePartsPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="bikeModel" className="block text-xs font-semibold uppercase tracking-wider text-gray-200 mb-1">
-                  Bike Brand / Model
+                  {lang === 'ta' ? 'பைக் பிராண்ட் / மாடல்' : 'Bike Brand / Model'}
                 </label>
                 <input
                   type="text"
                   id="bikeModel"
                   value={formData.bikeModel}
                   onChange={(e) => setFormData({ ...formData, bikeModel: e.target.value })}
-                  placeholder="e.g. Hero Splendor+, TVS Bike"
+                  placeholder={lang === 'ta' ? 'எ.கா. Hero Splendor+, TVS பைக்' : 'e.g. Hero Splendor+, TVS Bike'}
                   className="w-full px-4 py-2.5 rounded-xl bg-white text-[#172033] text-sm focus:outline-none focus:ring-2 focus:ring-[#0754A6]"
                 />
               </div>
 
               <div>
                 <label htmlFor="partName" className="block text-xs font-semibold uppercase tracking-wider text-gray-200 mb-1">
-                  Part Name / Photo Description *
+                  {lang === 'ta' ? 'தேவையான உதிரி பாகம் *' : 'Part Name / Photo Description *'}
                 </label>
                 <input
                   type="text"
@@ -241,7 +248,7 @@ export default function SparePartsPage() {
                     setFormData({ ...formData, partName: e.target.value });
                     if (errors.partName) setErrors({ ...errors, partName: '' });
                   }}
-                  placeholder="e.g. Brake Pads, Chain Sprocket, Battery"
+                  placeholder={lang === 'ta' ? 'எ.கா. MRF டயர், பேட்டரி, பிரேக் பேட்' : 'e.g. Brake Pads, Chain Sprocket, Battery'}
                   className={`w-full px-4 py-2.5 rounded-xl bg-white text-[#172033] text-sm focus:outline-none focus:ring-2 focus:ring-[#0754A6] ${
                     errors.partName ? 'border-2 border-red-400' : ''
                   }`}
@@ -252,14 +259,14 @@ export default function SparePartsPage() {
 
             <div>
               <label htmlFor="message" className="block text-xs font-semibold uppercase tracking-wider text-gray-200 mb-1">
-                Message / Notes (Optional)
+                {lang === 'ta' ? 'குறிப்புகள் (விருப்பம்)' : 'Message / Notes (Optional)'}
               </label>
               <textarea
                 id="message"
                 rows={2}
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                placeholder="Mention any specific year, color, or variant..."
+                placeholder={lang === 'ta' ? 'மாடல் வருடம் அல்லது நிறம் குறிப்பிடவும்...' : 'Mention any specific year, color, or variant...'}
                 className="w-full px-4 py-2.5 rounded-xl bg-white text-[#172033] text-sm focus:outline-none focus:ring-2 focus:ring-[#0754A6] resize-none"
               />
             </div>
@@ -269,7 +276,7 @@ export default function SparePartsPage() {
               className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#E5242A] hover:bg-[#C91A20] active:scale-95 text-white font-bold text-base shadow-lg shadow-red-600/30 transition-all duration-150 cursor-pointer"
             >
               <MessageCircle className="w-5 h-5" />
-              <span>WhatsApp to Order</span>
+              <span>{lang === 'ta' ? 'வாட்ஸ்அப் மூலம் ஆர்டர் செய்ய' : 'WhatsApp to Order'}</span>
             </button>
           </form>
         </div>

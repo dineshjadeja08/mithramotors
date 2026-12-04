@@ -16,8 +16,10 @@ import {
 } from 'lucide-react';
 import siteConfig from '@/config/siteConfig';
 import { whatsappUrl, telUrl } from '@/lib/utils';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function ElectricVehiclesPage() {
+  const { lang } = useLanguage();
   const [selectedBrand, setSelectedBrand] = useState('All');
 
   const evBrands = ['All', 'KOMAKI', 'BGAUSS'];
@@ -52,13 +54,15 @@ export default function ElectricVehiclesPage() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#16A34A]/20 border border-[#16A34A]/40 text-[#DCFCE7] text-xs font-bold uppercase tracking-wider mb-3">
             <Zap className="w-3.5 h-3.5 text-[#16A34A]" />
-            <span>Go Electric • Go Future</span>
+            <span>{lang === 'ta' ? 'எலக்ட்ரிக் பயணம் • எதிர்காலம்' : 'Go Electric • Go Future'}</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading tracking-tight">
-            Electric Vehicles (EV)
+            {lang === 'ta' ? 'எலக்ட்ரிக் வாகனங்கள் (EV)' : 'Electric Vehicles (EV)'}
           </h1>
           <p className="mt-2 text-base sm:text-lg text-gray-200">
-            Zero Pollution, Low Maintenance &amp; High Performance Electric Scooters in Karapattu
+            {lang === 'ta'
+              ? 'மாசில்லா, குறைந்த பராமரிப்பு & சிறந்த செயல்திறன் கொண்ட எலக்ட்ரிக் ஸ்கூட்டர்கள்'
+              : 'Zero Pollution, Low Maintenance & High Performance Electric Scooters in Karapattu'}
           </p>
         </div>
       </section>
@@ -71,7 +75,7 @@ export default function ElectricVehiclesPage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-bold text-[#082D59] uppercase tracking-wider mr-2">
-                EV Brands:
+                {lang === 'ta' ? 'EV பிராண்டுகள்:' : 'EV Brands:'}
               </span>
               {evBrands.map((b) => (
                 <button
@@ -84,13 +88,13 @@ export default function ElectricVehiclesPage() {
                       : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
                   }`}
                 >
-                  {b === 'All' ? 'All Electric Scooters' : b}
+                  {b === 'All' ? (lang === 'ta' ? 'அனைத்து EV ஸ்கூட்டர்கள்' : 'All Electric Scooters') : b}
                 </button>
               ))}
             </div>
 
             <div className="text-xs text-gray-500 font-semibold">
-              Showing {evVehicles.length} Models
+              {lang === 'ta' ? `${evVehicles.length} மாடல்கள்` : `Showing ${evVehicles.length} Models`}
             </div>
           </div>
         </div>
@@ -104,19 +108,19 @@ export default function ElectricVehiclesPage() {
           <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-12 text-xs font-bold text-[#082D59]">
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
-              <span>Zero Petrol Expense</span>
+              <span>{lang === 'ta' ? 'பெட்ரோல் செலவு இல்லை' : 'Zero Petrol Expense'}</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
-              <span>Govt. Subsidy Guidance</span>
+              <span>{lang === 'ta' ? 'அரசு மானிய வழிகாட்டுதல்' : 'Govt. Subsidy Guidance'}</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
-              <span>Long-Life Lithium Battery</span>
+              <span>{lang === 'ta' ? 'நீண்ட ஆயுள் லித்தியம் பேட்டரி' : 'Long-Life Lithium Battery'}</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
-              <span>Low Running Cost</span>
+              <span>{lang === 'ta' ? 'குறைந்த பராமரிப்பு செலவு' : 'Low Running Cost'}</span>
             </div>
           </div>
         </div>
@@ -175,7 +179,7 @@ export default function ElectricVehiclesPage() {
 
                 {/* Price Notice */}
                 <div className="mt-4 p-3 rounded-xl bg-[#F4F7FC] border border-gray-200 text-xs font-bold text-[#082D59]">
-                  ₹ Contact showroom for latest on-road price &amp; battery warranty
+                  ₹ {lang === 'ta' ? 'விலை & பேட்டரி வாரண்டி விவரங்களுக்கு தொடர்பு கொள்ளவும்' : 'Contact showroom for latest on-road price & battery warranty'}
                 </div>
               </div>
 
@@ -188,16 +192,16 @@ export default function ElectricVehiclesPage() {
                   className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] active:scale-95 text-white text-xs font-bold transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  <span>Enquire</span>
+                  <span>{lang === 'ta' ? 'விசாரிக்க' : 'Enquire'}</span>
                 </a>
 
                 <a
-                  href={whatsappUrl(`Hello Mithra Motors, I would like to book a Test Ride for the ${vehicle.brand} ${vehicle.model} electric scooter at Karapattu.`)}
+                  href={whatsappUrl(`Test ride: ${vehicle.brand} ${vehicle.model}`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0754A6] hover:bg-[#053F7D] active:scale-95 text-white text-xs font-bold transition-colors"
                 >
-                  <span>Test Ride</span>
+                  <span>{lang === 'ta' ? 'டெஸ்ட் ரைடு' : 'Test Ride'}</span>
                 </a>
               </div>
             </div>
@@ -208,14 +212,15 @@ export default function ElectricVehiclesPage() {
         <div className="mt-14 max-w-4xl mx-auto rounded-3xl p-8 bg-[#082D59] text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
             <span className="text-xs font-bold text-[#FFD42A] uppercase tracking-wider">
-              Expert EV Advice
+              {lang === 'ta' ? 'EV நிபுணர் ஆலோசனை' : 'Expert EV Advice'}
             </span>
             <h3 className="text-xl sm:text-2xl font-black font-heading mt-1">
-              Have Questions About Electric Scooters?
+              {lang === 'ta' ? 'எலக்ட்ரிக் ஸ்கூட்டர் குறித்து கேள்விகள் உள்ளதா?' : 'Have Questions About Electric Scooters?'}
             </h3>
             <p className="text-xs sm:text-sm text-gray-300 mt-2 max-w-lg">
-              Visit our Karapattu showroom to explore battery charging options, range estimation, and
-              test drive our Komaki and BGauss electric scooters.
+              {lang === 'ta'
+                ? 'பேட்டரி சார்ஜிங், மைலேஜ் மற்றும் Komaki & BGauss டெஸ்ட் ரைடுக்காக எங்கள் காரப்பட்டு ஷோரூமிற்கு வாருங்கள்.'
+                : 'Visit our Karapattu showroom to explore battery charging options, range estimation, and test drive our Komaki and BGauss electric scooters.'}
             </p>
           </div>
 
@@ -226,7 +231,7 @@ export default function ElectricVehiclesPage() {
             className="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-sm shadow-md transition-colors"
           >
             <MessageCircle className="w-4 h-4" />
-            <span>Chat With EV Specialist</span>
+            <span>{lang === 'ta' ? 'EV நிபுணருடன் பேச' : 'Chat With EV Specialist'}</span>
           </a>
         </div>
       </section>

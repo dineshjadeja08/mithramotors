@@ -16,8 +16,10 @@ import {
 } from 'lucide-react';
 import siteConfig, { Vehicle } from '@/config/siteConfig';
 import { whatsappUrl, telUrl } from '@/lib/utils';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function BikesPage() {
+  const { lang } = useLanguage();
   const [selectedBrand, setSelectedBrand] = useState('All');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -66,13 +68,13 @@ export default function BikesPage() {
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-xs font-semibold uppercase tracking-wider text-white mb-3">
-            <span>Official Catalogue</span>
+            <span>{lang === 'ta' ? 'அதிகாரப்பூர்வ பட்டியல்' : 'Official Catalogue'}</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading tracking-tight">
-            Bikes &amp; Scooters
+            {lang === 'ta' ? 'பைக்குகள் & எலக்ட்ரிக் ஸ்கூட்டர்கள்' : 'Bikes & Scooters'}
           </h1>
           <p className="mt-2 text-base sm:text-lg text-gray-200">
-            Ride Your Dreams with Mithra Motors
+            {lang === 'ta' ? 'மித்ரா மோட்டார்ஸுடன் உங்கள் கனவு பயணத்தைத் தொடங்குங்கள்' : 'Ride Your Dreams with Mithra Motors'}
           </p>
         </div>
       </section>
@@ -85,18 +87,23 @@ export default function BikesPage() {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             {/* Category / Type Tabs */}
             <div className="flex flex-wrap items-center gap-1.5">
-              {['All', 'Motorcycle', 'Scooter', 'Electric'].map((cat) => (
+              {[
+                { key: 'All', en: 'All Types', ta: 'அனைத்தும்' },
+                { key: 'Motorcycle', en: 'Motorcycles', ta: 'பைக்குகள்' },
+                { key: 'Scooter', en: 'Scooters', ta: 'ஸ்கூட்டர்கள்' },
+                { key: 'Electric', en: 'Electrics', ta: 'எலக்ட்ரிக்' },
+              ].map((cat) => (
                 <button
-                  key={cat}
+                  key={cat.key}
                   type="button"
-                  onClick={() => setSelectedCategory(cat)}
+                  onClick={() => setSelectedCategory(cat.key)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
-                    selectedCategory === cat
+                    selectedCategory === cat.key
                       ? 'bg-[#0754A6] text-white shadow-xs'
                       : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
                   }`}
                 >
-                  {cat === 'All' ? 'All Types' : cat + 's'}
+                  {lang === 'ta' ? cat.ta : cat.en}
                 </button>
               ))}
             </div>
@@ -109,7 +116,7 @@ export default function BikesPage() {
                 className="px-3 py-1.5 rounded-lg border border-gray-200 text-xs font-semibold text-[#082D59] bg-[#F4F7FC] focus:outline-none focus:ring-2 focus:ring-[#0754A6]"
                 aria-label="Filter by Brand"
               >
-                <option value="All">All Brands</option>
+                <option value="All">{lang === 'ta' ? 'அனைத்து பிராண்டுகள்' : 'All Brands'}</option>
                 {brands
                   .filter((b) => b !== 'All')
                   .map((brand) => (
@@ -123,7 +130,7 @@ export default function BikesPage() {
                 <Search className="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
-                  placeholder="Search model..."
+                  placeholder={lang === 'ta' ? 'மாடலைத் தேடுங்கள்...' : 'Search model...'}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="pl-8 pr-3 py-1.5 rounded-lg border border-gray-200 text-xs text-[#172033] bg-[#F4F7FC] focus:outline-none focus:ring-2 focus:ring-[#0754A6] w-36 sm:w-48"
@@ -197,7 +204,7 @@ export default function BikesPage() {
 
                   {/* Price Info */}
                   <div className="mt-3 text-xs font-bold text-[#082D59] flex items-center gap-1">
-                    <span>₹ Contact for latest price</span>
+                    <span>₹ {lang === 'ta' ? 'விலை விவரங்களுக்கு தொடர்பு கொள்ளவும்' : 'Contact for latest price'}</span>
                   </div>
                 </div>
 
@@ -210,16 +217,16 @@ export default function BikesPage() {
                     className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg bg-[#16A34A] hover:bg-[#15803D] active:scale-95 text-white text-[11px] sm:text-xs font-bold transition-colors"
                   >
                     <MessageCircle className="w-3.5 h-3.5 shrink-0" />
-                    <span>WhatsApp</span>
+                    <span>{lang === 'ta' ? 'வாட்ஸ்அப்' : 'WhatsApp'}</span>
                   </a>
 
                   <a
-                    href={whatsappUrl(`Hello Mithra Motors, I would like to book a Test Ride for the ${vehicle.brand} ${vehicle.model} at your Karapattu showroom.`)}
+                    href={whatsappUrl(`Test ride: ${vehicle.brand} ${vehicle.model}`)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg bg-[#0754A6] hover:bg-[#053F7D] active:scale-95 text-white text-[11px] sm:text-xs font-bold transition-colors"
                   >
-                    <span>Test Ride</span>
+                    <span>{lang === 'ta' ? 'டெஸ்ட் ரைடு' : 'Test Ride'}</span>
                   </a>
                 </div>
               </div>
@@ -228,8 +235,12 @@ export default function BikesPage() {
         ) : (
           <div className="bg-white rounded-3xl p-10 text-center max-w-md mx-auto card-shadow">
             <Bike className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-            <h3 className="text-lg font-bold text-[#082D59]">No models match your filter</h3>
-            <p className="text-xs text-gray-500 mt-1">Try resetting the brand or category filter.</p>
+            <h3 className="text-lg font-bold text-[#082D59]">
+              {lang === 'ta' ? 'தேர்ந்தெடுத்த மாடல் இல்லை' : 'No models match your filter'}
+            </h3>
+            <p className="text-xs text-gray-500 mt-1">
+              {lang === 'ta' ? 'பிராண்ட் அல்லது வகை தேர்வை மாற்றவும்.' : 'Try resetting the brand or category filter.'}
+            </p>
             <button
               type="button"
               onClick={() => {
@@ -239,7 +250,7 @@ export default function BikesPage() {
               }}
               className="mt-4 px-4 py-2 rounded-lg bg-[#0754A6] text-white text-xs font-bold"
             >
-              Reset Filters
+              {lang === 'ta' ? 'அனைத்தையும் காட்டு' : 'Reset Filters'}
             </button>
           </div>
         )}
@@ -253,11 +264,11 @@ export default function BikesPage() {
           <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-14 text-xs sm:text-sm font-bold text-[#082D59]">
             <div className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-[#E5242A]" />
-              <span>Visit Our Showroom</span>
+              <span>{lang === 'ta' ? 'ஷோரூமை நேரில் பார்வையிடவும்' : 'Visit Our Showroom'}</span>
             </div>
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#0754A6]" />
-              <span>Get Expert Advice</span>
+              <span>{lang === 'ta' ? 'நிபுணர் ஆலோசனை' : 'Get Expert Advice'}</span>
             </div>
             <div className="flex items-center gap-2">
               <Bike className="w-4 h-4 text-[#16A34A]" />
