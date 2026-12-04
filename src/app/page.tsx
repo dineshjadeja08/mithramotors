@@ -44,10 +44,10 @@ export default function HomePage() {
             alt="Mithra Motors showroom Karapattu"
             fill
             priority
-            className="object-cover opacity-35 object-center"
+            className="object-cover opacity-90 object-[center_30%]"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#082D59] via-[#082D59]/90 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#082D59]/80 via-[#082D59]/35 to-transparent" />
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-28">
