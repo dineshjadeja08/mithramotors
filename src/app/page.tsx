@@ -63,13 +63,13 @@ export default function HomePage() {
               {lang === 'ta' ? (
                 <>
                   மித்ரா மோட்டார்ஸ் — <br className="hidden sm:inline" />
-                  <span className="text-white">காரப்பட்டு நம்பகமான இருசக்கர வாகன ஷோரூம்</span>
+                  <span className="text-white">காரப்பட்டு &amp; தோரணம்பத்தி நம்பகமான இருசக்கர வாகன ஷோரூம்</span>
                 </>
               ) : (
                 <>
                   Mithra Motors — <br className="hidden sm:inline" />
                   <span className="text-white">
-                    Trusted Two-Wheeler Showroom in Karapattu
+                    Trusted Two-Wheeler Showroom in Karapattu and Thoranampathi
                   </span>
                 </>
               )}
