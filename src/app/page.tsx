@@ -155,11 +155,23 @@ export default function HomePage() {
             {siteConfig.brands.map((b) => (
               <div
                 key={b.name}
-                className="p-3 rounded-2xl bg-[#F4F7FC] border border-gray-200 text-center hover:border-[#0754A6] transition-colors"
+                className="p-3 sm:p-4 rounded-2xl bg-white border border-gray-200 flex flex-col items-center justify-center hover:border-[#0754A6] hover:shadow-md transition-all"
               >
-                <span className="text-base sm:text-lg font-black tracking-wide" style={{ color: b.badgeColor }}>
-                  {b.name}
-                </span>
+                {b.logo ? (
+                  <div className="relative h-10 sm:h-12 w-full flex items-center justify-center mb-1.5">
+                    <Image
+                      src={b.logo}
+                      alt={`${b.name} logo`}
+                      width={140}
+                      height={48}
+                      className="max-h-10 sm:max-h-12 w-auto object-contain"
+                    />
+                  </div>
+                ) : (
+                  <span className="text-base sm:text-lg font-black tracking-wide" style={{ color: b.badgeColor }}>
+                    {b.name}
+                  </span>
+                )}
                 <span className="text-[10px] text-gray-500 font-semibold block mt-0.5">
                   {b.type}
                 </span>
@@ -349,7 +361,7 @@ export default function HomePage() {
                 Spare Parts Preview
               </h2>
               <p className="text-xs sm:text-sm text-gray-600 mt-1">
-                Tyre, Battery, Oils — Hero &amp; TVS all models genuine spares available.
+                MRF &amp; CEAT Tyres Available • Battery &amp; Bike Oils (Motul, TVS, Hero, Castrol, Servo) — Hero &amp; TVS all models spares.
               </p>
             </div>
 

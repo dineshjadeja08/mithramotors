@@ -116,6 +116,7 @@ export interface SiteConfig {
     description: string;
     type: string;
     badgeColor: string;
+    logo?: string;
   }[];
 
   // Vehicles
@@ -218,24 +219,28 @@ const siteConfig: SiteConfig = {
       description: 'Trusted Commuter Motorcycles & Scooters (Splendor+, HF Deluxe, Pleasure)',
       type: 'Two-Wheeler Leader',
       badgeColor: '#E5242A',
+      logo: '/images/brands/hero-logo.png',
     },
     {
       name: 'TVS',
       description: 'TVS Bikes & Genuine Spare Parts',
       type: 'Two-Wheeler Leader',
       badgeColor: '#0754A6',
+      logo: '/images/brands/tvs-logo.png',
     },
     {
       name: 'KOMAKI',
       description: 'Advanced Electric Scooters & Smart Mobility (X-One Series)',
       type: 'Electric Specialist',
       badgeColor: '#16A34A',
+      logo: '/images/brands/komaki-logo.png',
     },
     {
       name: 'BGAUSS',
       description: 'High Performance & Long Range Premium Electric Scooters',
       type: 'Smart EV',
       badgeColor: '#082D59',
+      logo: '/images/brands/bgauss-logo.png',
     },
   ],
 
@@ -440,9 +445,9 @@ const siteConfig: SiteConfig = {
     {
       id: 'tyres',
       name: 'Tyres & Tubes',
-      description: 'Available brands: MRF and CEAT front & rear tyres and tubes.',
+      description: 'MRF AND CEAT TYRES AVAILABLE — Front & rear tubeless tyres and tubes.',
       image: '/parts/tyres.webp',
-      tag: 'MRF & CEAT',
+      tag: 'MRF & CEAT Available',
       isPublished: true,
     },
     {

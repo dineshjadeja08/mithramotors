@@ -261,14 +261,25 @@ export default function AboutPage() {
             Multi-Brand Showroom Selection
           </h3>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-12">
-            {BRANDS.map((b) => (
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-3xl mx-auto">
+            {siteConfig.brands.map((b) => (
               <div
                 key={b.name}
-                className="px-5 py-2.5 rounded-xl bg-[#F4F7FC] border border-gray-200 text-sm sm:text-base font-black tracking-wide"
-                style={{ color: b.color }}
+                className="p-4 rounded-2xl bg-[#F4F7FC] border border-gray-200 flex items-center justify-center"
               >
-                {b.name}
+                {b.logo ? (
+                  <Image
+                    src={b.logo}
+                    alt={`${b.name} logo`}
+                    width={130}
+                    height={44}
+                    className="max-h-10 w-auto object-contain"
+                  />
+                ) : (
+                  <span className="text-sm sm:text-base font-black tracking-wide" style={{ color: b.badgeColor }}>
+                    {b.name}
+                  </span>
+                )}
               </div>
             ))}
           </div>
