@@ -252,7 +252,7 @@ export default function ServicePage() {
                     setFormData({ ...formData, bikeModel: e.target.value });
                     if (errors.bikeModel) setErrors({ ...errors, bikeModel: '' });
                   }}
-                  placeholder="e.g. TVS Jupiter, Honda Activa 6G, Bajaj Pulsar"
+                  placeholder="e.g. Hero Splendor+, TVS Bike, BGauss EV, Komaki EV"
                   className={`w-full px-4 py-2.5 rounded-xl bg-white text-[#172033] text-sm focus:outline-none focus:ring-2 focus:ring-[#0754A6] ${
                     errors.bikeModel ? 'border-2 border-red-400' : ''
                   }`}

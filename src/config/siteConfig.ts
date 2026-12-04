@@ -221,8 +221,8 @@ const siteConfig: SiteConfig = {
     },
     {
       name: 'TVS',
-      description: 'Motorcycles, Scooters & Multi-Utility (Jupiter 110, XL100, Apache RTR, Sport)',
-      type: 'ICE & Electric',
+      description: 'TVS Bikes & Genuine Spare Parts',
+      type: 'Two-Wheeler Leader',
       badgeColor: '#0754A6',
     },
     {
@@ -317,9 +317,9 @@ const siteConfig: SiteConfig = {
         'Comfortable split seat with detachable rear carrier',
         'Easy self-start with superior load-carrying capacity',
       ],
-      isFeatured: true,
+      isFeatured: false,
       isElectricPage: false,
-      isPublished: true,
+      isPublished: false,
     },
     {
       id: 'bgauss-scooter',
@@ -377,9 +377,9 @@ const siteConfig: SiteConfig = {
         'Aggressive design, dual-channel ABS & slipper clutch',
         'Showroom booking, enquiry & test rides available',
       ],
-      isFeatured: true,
+      isFeatured: false,
       isElectricPage: false,
-      isPublished: true,
+      isPublished: false,
     },
     {
       id: 'tvs-sport',
@@ -397,7 +397,7 @@ const siteConfig: SiteConfig = {
         'Durable suspension with low periodic maintenance cost',
         'Immediate delivery options at Karapattu',
       ],
-      isFeatured: false,
+      isFeatured: true,
       isElectricPage: false,
       isPublished: true,
     },
@@ -440,9 +440,9 @@ const siteConfig: SiteConfig = {
     {
       id: 'tyres',
       name: 'Tyres & Tubes',
-      description: 'Front & rear tubeless tyres from MRF, CEAT & TVS Eurogrip',
+      description: 'Available brands: MRF and CEAT front & rear tyres and tubes.',
       image: '/parts/tyres.webp',
-      tag: 'Top Brands',
+      tag: 'MRF & CEAT',
       isPublished: true,
     },
     {
@@ -456,9 +456,9 @@ const siteConfig: SiteConfig = {
     {
       id: 'oils',
       name: 'Oils & Lubricants',
-      description: '4T Engine oil, synthetic lubricants, chain sprays & brake fluids',
+      description: 'Available bike oils: Motul (Moto), TVS, Hero, Castrol & Servo.',
       image: '/parts/oils.webp',
-      tag: 'Certified Grade',
+      tag: 'Motul • TVS • Hero • Castrol • Servo',
       isPublished: true,
     },
     {

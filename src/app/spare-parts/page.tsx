@@ -224,7 +224,7 @@ export default function SparePartsPage() {
                   id="bikeModel"
                   value={formData.bikeModel}
                   onChange={(e) => setFormData({ ...formData, bikeModel: e.target.value })}
-                  placeholder="e.g. Hero Splendor, Honda Shine 125"
+                  placeholder="e.g. Hero Splendor+, TVS Bike"
                   className="w-full px-4 py-2.5 rounded-xl bg-white text-[#172033] text-sm focus:outline-none focus:ring-2 focus:ring-[#0754A6]"
                 />
               </div>
